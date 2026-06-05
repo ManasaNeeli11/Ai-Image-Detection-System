@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Image Detector</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">AI Image Detector</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('train') }}">Train Model</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('predict') }}">Test Image</a></li>
+                </ul>
+                <div class="d-flex text-white align-items-center">
+                    <span class="me-3">Welcome, {{ session['full_name'] }}</span>
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <div class="row">
+            <div class="col-md-12 text-center mb-5">
+                <h2>AI-Synthesized Image Detection System</h2>
+                <p class="lead">Detect whether an image is Real (Human Captured) or Fake (AI Generated).</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">1. Train the Model</h5>
+                        <p class="card-text">Process the dataset and train the CNN classifier to distinguish between Real and Fake images.</p>
+                        <a href="{{ url_for('train') }}" class="btn btn-primary">Go to Training</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">2. View Performance</h5>
+                        <p class="card-text">Check the accuracy, loss, and confusion matrix after training is completed.</p>
+                        <a href="{{ url_for('results') }}" class="btn btn-primary">View Results</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <h5 class="card-title">3. Test New Images</h5>
+                        <p class="card-text">Upload a single image and let the system predict its authenticity with confidence scores.</p>
+                        <a href="{{ url_for('predict') }}" class="btn btn-primary">Test Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

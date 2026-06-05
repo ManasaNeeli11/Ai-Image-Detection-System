@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Results - AI Image Detector</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('dashboard') }}">AI Image Detector</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('train') }}">Train Model</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('predict') }}">Test Image</a></li>
+                </ul>
+                <div class="d-flex text-white align-items-center">
+                    <span class="me-3">Welcome, {{ session['full_name'] }}</span>
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h2 class="text-center mb-4">Training Performance Metrics</h2>
+        
+        <div class="row mb-5">
+            <div class="col-md-3">
+                <div class="metric-card bg-accuracy">
+                    <h4>Accuracy</h4>
+                    <h2>{{ (metrics['accuracy'] * 100) | round(2) }}%</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card bg-loss">
+                    <h4>Loss</h4>
+                    <h2>{{ metrics['loss'] }}</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card bg-precision">
+                    <h4>Precision</h4>
+                    <h2>{{ (metrics['precision'] * 100) | round(2) }}%</h2>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="metric-card bg-recall">
+                    <h4>Recall</h4>
+                    <h2>{{ (metrics['recall'] * 100) | round(2) }}%</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header text-center">Training vs Validation Accuracy</div>
+                    <div class="card-body">
+                        <img src="{{ url_for('static', filename='graphs/accuracy_plot.png') }}" class="img-fluid" alt="Accuracy Plot">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header text-center">Training vs Validation Loss</div>
+                    <div class="card-body">
+                        <img src="{{ url_for('static', filename='graphs/loss_plot.png') }}" class="img-fluid" alt="Loss Plot">
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 offset-md-3 mb-4">
+                <div class="card">
+                    <div class="card-header text-center">Confusion Matrix</div>
+                    <div class="card-body text-center">
+                        <img src="{{ url_for('static', filename='graphs/confusion_matrix.png') }}" class="img-fluid" alt="Confusion Matrix">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4 mb-5">
+            <a href="{{ url_for('predict') }}" class="btn btn-success btn-lg">Proceed to Test Image</a>
+        </div>
+    </div>
+</body>
+</html>
